@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gmail Organizer & Bulk CleanUp Dashboard</title>
+    <!-- Google Fonts & FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Dashboard Top Header -->
+        <header>
+            <div class="logo-section">
+                <h1><i class="fa-solid fa-envelope-open-text"></i> Gmail CleanUp</h1>
+                <p>Local & Privacy-Focused Intelligent Email Categorizer & Bulk Eraser</p>
+            </div>
+            <div class="system-status" id="system-status">
+                <span class="status-dot" id="status-dot"></span>
+                <span id="status-text">System Idle</span>
+            </div>
+        </header>
+
+        <!-- Main Workspace Grid -->
+        <div class="dashboard-grid">
+            
+            <!-- Left Controls Column -->
+            <div class="left-column">
+                
+                <!-- Security Credentials Portal Card -->
+                <div class="glass-card">
+                    <h2 class="card-title"><i class="fa-solid fa-shield-halved"></i> Connect Account</h2>
+                    <form id="credentials-form">
+                        <div class="form-group">
+                            <label for="email">Gmail Address</label>
+                            <div class="input-wrapper">
+                                <i class="fa-regular fa-envelope"></i>
+                                <input type="email" id="email" class="form-input" placeholder="e.g. father@gmail.com" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="password">16-Digit App Password</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-key"></i>
+                                <input type="password" id="password" class="form-input" placeholder="xxxx xxxx xxxx xxxx" required>
+                            </div>
+                            <span style="font-size: 0.72rem; color: var(--text-secondary); margin-top: 0.35rem; display: block; line-height: 1.3;">
+                                Requires 2FA enabled on Google. Generate password in Google Account Security.
+                            </span>
+                        </div>
+                        <div class="form-group">
+                            <label for="groq_key">Groq API Key</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-brain"></i>
+                                <input type="password" id="groq_key" class="form-input" placeholder="gsk_...">
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary" style="margin-top: 1.25rem;" id="connect-btn">
+                            <i class="fa-solid fa-plug"></i> Scan Inbox Metadata
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Database Live Status Metrics -->
+                <div class="glass-card">
+                    <h2 class="card-title"><i class="fa-solid fa-chart-pie"></i> Local Index Stats</h2>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-num" id="stat-total">0</div>
+                            <div class="stat-lbl">Indexed Mails</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-num" id="stat-size">0.00</div>
+                            <div class="stat-lbl">Size (MB)</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-num" id="stat-uncat">0</div>
+                            <div class="stat-lbl">Unorganized</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-num" id="stat-cache">0</div>
+                            <div class="stat-lbl">Cached Senders</div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 1.25rem; display: flex; gap: 0.75rem;">
+                        <button class="btn btn-secondary" id="categorize-btn" style="flex: 1;" disabled>
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> AI Organize
+                        </button>
+                        <button class="btn btn-secondary" id="clear-btn" style="color: var(--accent-red); border-color: rgba(239, 68, 68, 0.2);" title="Reset Database">
+                            <i class="fa-solid fa-arrows-rotate"></i> Clear DB
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sync Progress Card -->
+                <div class="glass-card">
+                    <h2 class="card-title"><i class="fa-solid fa-wave-square"></i> Progress Monitor</h2>
+                    <div class="progress-container">
+                        <div class="progress-info">
+                            <span id="progress-message">Waiting to connect...</span>
+                            <span class="progress-pct" id="progress-pct">0%</span>
+                        </div>
+                        <div class="progress-bar-wrapper">
+                            <div class="progress-bar-fill" id="progress-bar-fill"></div>
+                        </div>
+                    </div>
+                    <h3 style="font-size: 0.8rem; margin: 1rem 0 0.4rem; color: var(--text-secondary); text-transform: uppercase;">
+                        Terminal Live Output
+                    </h3>
+                    <div class="log-window" id="log-window">
+                        <div class="log-entry">Terminal is ready. Connect your Gmail account to begin scanning.</div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Right Hierarchical Tree Column -->
+            <div class="right-column">
+                <div class="glass-card" style="min-height: 500px;">
+                    <h2 class="card-title"><i class="fa-solid fa-folder-tree"></i> Nested Organization Tree ("Chutney")</h2>
+                    
+                    <div class="tree-actions">
+                        <div class="selection-summary">
+                            Selected: <span id="selected-count">0</span> emails |
+                            Releases: <span id="selected-size" class="highlight">0.00</span> MB storage
+                        </div>
+                        <button class="btn btn-danger" id="delete-btn" style="width: auto; padding: 0.5rem 1.25rem;" disabled>
+                            <i class="fa-solid fa-trash-can"></i> Permanently Delete Selected
+                        </button>
+                    </div>
+
+                    <!-- Collapsible Tree Elements -->
+                    <div class="tree-wrapper" id="tree-container">
+                        <div class="empty-tree">
+                            <i class="fa-solid fa-inbox"></i>
+                            <h3>No Emails Scanned Yet</h3>
+                            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.5rem; max-width: 400px; margin-left: auto; margin-right: auto;">
+                                Connect your account and run the inbox scan first. Our system will extract the tree hierarchy here, allowing you to delete folder structures.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Background Blocking Deletion Overlay -->
+    <div class="overlay" id="loading-overlay">
+        <div class="overlay-content">
+            <div class="spinner"></div>
+            <h2 id="overlay-title">Executing Server Command</h2>
+            <p id="overlay-text">Google Mail is performing safe bulk deletion operations in the background. Please wait...</p>
+        </div>
+    </div>
+
+    <!-- Application Controller Logic -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

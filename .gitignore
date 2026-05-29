@@ -1,0 +1,28 @@
+# Credentials and Private info
+pass.txt
+.env
+
+# SQLite Databases
+gmail_organizer.db
+*.db
+*.sqlite3
+
+# Python Caches and Bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+ENV/
+env/
+.env/
+
+# IDE/Editor config files
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
