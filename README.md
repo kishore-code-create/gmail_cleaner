@@ -1,73 +1,57 @@
-# 📧 Gmail Cleaner
+# Gmail Cleaner
 
-> Privacy-first Gmail inbox organiser and bulk cleanup tool built with Python and Gmail API
+A privacy-first, local-only Gmail inbox management tool. Connects via OAuth2, categorises emails using a local classifier, and enables bulk deletion — without sending any data to external servers.
 
-![Python](https://img.shields.io/badge/Python-3.10-blue?logo=python) ![Gmail API](https://img.shields.io/badge/Gmail-API-red?logo=gmail) ![OAuth2](https://img.shields.io/badge/Auth-OAuth2-orange) ![Local](https://img.shields.io/badge/Runs-Locally-green)
+**Stack:** Python · Gmail API · OAuth2 · Flask · Pandas · scikit-learn
 
-## 📬 Overview
+---
 
-A secure, privacy-first local web application to scan, categorise, and bulk-delete clutter from your Gmail inbox. Built using the Gmail API and OAuth2, with a modern Glassmorphism UI. All processing happens on your machine — no data ever leaves your device.
+## Overview
 
-## ✨ Features
+Gmail accumulates thousands of emails from newsletters, promotions, and automated senders. This tool scans your inbox locally, classifies emails by category, and lets you bulk-delete with a single click — all without any data leaving your machine.
 
-- 🔐 **OAuth2 Authentication** — Secure Google login, no password stored
-- 🧠 **Smart Categorisation** — Automatically classifies emails (promotions, newsletters, etc.)
-- 🗑️ **Bulk Delete** — Remove thousands of emails in one click
-- 📊 **Inbox Analysis** — Visual breakdown of your email categories
-- 💻 **100% Local** — Runs on your machine, complete privacy
-- 🎨 **Modern UI** — Glassmorphism design with real-time streaming
+## Features
 
-## 🛠️ Tech Stack
+- OAuth2 authentication — no passwords stored
+- Local ML-based email categorisation (promotions, newsletters, notifications, etc.)
+- Bulk delete by category or sender
+- Visual inbox breakdown with category statistics
+- Real-time streaming sync with modern UI
+- Fully local — no cloud processing
 
-| Component | Technology |
-|-----------|-----------|
-| Language | Python |
-| Email API | Gmail API (Google) |
-| Authentication | OAuth2 |
-| Data Processing | Pandas |
-| Web Interface | Flask + HTML/CSS |
-| Local ML | scikit-learn classifier |
-
-## 🚀 Quick Start
+## Getting Started
 
 ```bash
-# Clone the repo
 git clone https://github.com/kishore-code-create/gmail_cleaner.git
 cd gmail_cleaner
-
-# Install dependencies
 pip install -r requirements.txt
-
-# Run the app
 python app.py
 ```
 
-> ⚠️ You will need to set up Google OAuth2 credentials. See [Google API Console](https://console.cloud.google.com/).
+> **Note:** You will need Google OAuth2 credentials from the [Google API Console](https://console.cloud.google.com/). Place `credentials.json` in the root directory before running.
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 gmail_cleaner/
-├── app.py           # Flask web application
-├── classifier.py    # Email categorisation logic
-├── mail_scanner.py  # Gmail API integration
-├── database.py      # Local data storage
-├── static/          # CSS and JS assets
-├── templates/       # HTML templates
+├── app.py             # Flask application entry point
+├── classifier.py      # Local email categorisation
+├── mail_scanner.py    # Gmail API integration
+├── database.py        # Local storage layer
+├── static/            # Frontend assets
+├── templates/         # HTML templates
 └── requirements.txt
 ```
 
-## 🔒 Privacy
+## Privacy
 
-This app runs entirely on your local machine. No emails or personal data are sent to any external server.
+This application runs entirely on your local machine. No email content, metadata, or credentials are transmitted to any external server beyond Google's own API endpoints.
 
-## 👨‍💻 Author
+## Author
 
-**Nanda Kishore** — AI/ML Engineer  
-📧 nandakishoredevarashetti@gmail.com  
-🔗 [GitHub](https://github.com/kishore-code-create) | [LinkedIn](https://linkedin.com/in/nanda-kishore-devarashetti)
+**Nanda Kishore** — [nandakishoredevarashetti@gmail.com](mailto:nandakishoredevarashetti@gmail.com)  
+[GitHub](https://github.com/kishore-code-create) · [LinkedIn](https://linkedin.com/in/nanda-kishore-devarashetti)
 
-## 📄 License
+---
 
 MIT License
-
